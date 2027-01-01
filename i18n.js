@@ -68,7 +68,6 @@
     "zh-Hant": {
       brandSub: "佈景主題下載中心",
       navCustom: "自訂連結安裝",
-      heroEyebrow: "支援 win2pod:// 安全一鍵安裝",
       heroTitle: "為你的 Win2Pod 換上新風格",
       heroDesc:
         "探索經典 Winamp <code>.wsz</code> 與原生 <code>.w2p-skin</code> 佈景主題。點擊即可透過 HTTPS 白名單驗證喚醒 Win2Pod 並安裝，零腳本執行、安全可預期。",
@@ -128,7 +127,6 @@
     "zh-Hans": {
       brandSub: "主题下载中心",
       navCustom: "自定义链接安装",
-      heroEyebrow: "支持 win2pod:// 安全一键安装",
       heroTitle: "为你的 Win2Pod 换上新风格",
       heroDesc:
         "探索经典 Winamp <code>.wsz</code> 与原生 <code>.w2p-skin</code> 主题。点击即可通过 HTTPS 白名单验证唤起 Win2Pod 并安装，零脚本执行、安全可预期。",
@@ -188,7 +186,6 @@
     "en-US": {
       brandSub: "Theme Catalog & Downloader",
       navCustom: "Custom URL",
-      heroEyebrow: "One-click install via win2pod://",
       heroTitle: "Give Your Win2Pod a Fresh Look",
       heroDesc:
         "Browse classic Winamp <code>.wsz</code> skins and native <code>.w2p-skin</code> packs. Launch Win2Pod directly with HTTPS host verification and zero script execution.",
@@ -248,7 +245,6 @@
     fr: {
       brandSub: "Catalogue de thèmes",
       navCustom: "URL personnalisée",
-      heroEyebrow: "Installation en un clic via win2pod://",
       heroTitle: "Donnez un nouveau look à Win2Pod",
       heroDesc:
         "Parcourez les skins Winamp classiques <code>.wsz</code> et les packs natifs <code>.w2p-skin</code>. Lancez Win2Pod directement avec vérification HTTPS et sans exécution de script.",
@@ -308,7 +304,6 @@
     de: {
       brandSub: "Theme-Katalog & Download",
       navCustom: "Eigene URL",
-      heroEyebrow: "Ein-Klick-Installation via win2pod://",
       heroTitle: "Verleihe deinem Win2Pod einen neuen Look",
       heroDesc:
         "Entdecke klassische Winamp-<code>.wsz</code>-Skins und native <code>.w2p-skin</code>-Pakete. Direkt in Win2Pod mit HTTPS-Hostprüfung und ohne Skriptausführung installieren.",
@@ -368,7 +363,6 @@
     it: {
       brandSub: "Catalogo temi e download",
       navCustom: "URL personalizzato",
-      heroEyebrow: "Installazione con un clic via win2pod://",
       heroTitle: "Dai un nuovo stile al tuo Win2Pod",
       heroDesc:
         "Esplora le skin classiche Winamp <code>.wsz</code> e i pacchetti nativi <code>.w2p-skin</code>. Avvia Win2Pod direttamente con verifica HTTPS e senza esecuzione di script.",
@@ -428,7 +422,6 @@
     ja: {
       brandSub: "テーマカタログ & ダウンロード",
       navCustom: "カスタム URL",
-      heroEyebrow: "win2pod:// でワンクリックインストール",
       heroTitle: "Win2Pod を新しいデザインに",
       heroDesc:
         "クラシックな Winamp <code>.wsz</code> スキンとネイティブ <code>.w2p-skin</code> を閲覧できます。HTTPS ホスト検証付きでスクリプト実行なし、安全に Win2Pod を起動して適用できます。",
@@ -488,7 +481,6 @@
     ko: {
       brandSub: "테마 카탈로그 & 다운로드",
       navCustom: "사용자 지정 URL",
-      heroEyebrow: "win2pod:// 원클릭 설치 지원",
       heroTitle: "Win2Pod에 새로운 스타일을 입혀보세요",
       heroDesc:
         "클래식 Winamp <code>.wsz</code> 스킨과 네이티브 <code>.w2p-skin</code> 테마를 탐색하세요. HTTPS 호스트 검증과 스크립트 무실행으로 Win2Pod에 안전하게 설치할 수 있습니다.",
@@ -548,7 +540,6 @@
     "pt-BR": {
       brandSub: "Catálogo de temas",
       navCustom: "URL personalizada",
-      heroEyebrow: "Instalação em um clique via win2pod://",
       heroTitle: "Dê um novo visual ao seu Win2Pod",
       heroDesc:
         "Explore skins clássicas Winamp <code>.wsz</code> e pacotes nativos <code>.w2p-skin</code>. Inicie o Win2Pod diretamente com verificação HTTPS e sem execução de scripts.",
@@ -608,7 +599,6 @@
     "pt-PT": {
       brandSub: "Catálogo de temas",
       navCustom: "URL personalizada",
-      heroEyebrow: "Instalação num clique via win2pod://",
       heroTitle: "Dê um novo aspeto ao seu Win2Pod",
       heroDesc:
         "Explore skins clássicas Winamp <code>.wsz</code> e pacotes nativos <code>.w2p-skin</code>. Abra o Win2Pod diretamente com verificação HTTPS e sem execução de scripts.",
@@ -668,7 +658,6 @@
     "id-ID": {
       brandSub: "Katalog & Unduhan Tema",
       navCustom: "URL Kustom",
-      heroEyebrow: "Instal sekali klik via win2pod://",
       heroTitle: "Beri Win2Pod Tampilan Baru",
       heroDesc:
         "Jelajahi skin klasik Winamp <code>.wsz</code> dan paket asli <code>.w2p-skin</code>. Luncurkan Win2Pod langsung dengan verifikasi host HTTPS tanpa eksekusi skrip.",
@@ -728,7 +717,6 @@
     "vi-VN": {
       brandSub: "Danh mục & Tải giao diện",
       navCustom: "URL tùy chỉnh",
-      heroEyebrow: "Cài đặt một nhấp qua win2pod://",
       heroTitle: "Làm mới giao diện cho Win2Pod",
       heroDesc:
         "Khám phá skin Winamp cổ điển <code>.wsz</code> và gói gốc <code>.w2p-skin</code>. Mở Win2Pod trực tiếp với xác minh HTTPS và không chạy tập lệnh.",
@@ -788,7 +776,6 @@
     ru: {
       brandSub: "Каталог тем оформления",
       navCustom: "Свой URL",
-      heroEyebrow: "Установка в один клик через win2pod://",
       heroTitle: "Новый облик для вашего Win2Pod",
       heroDesc:
         "Просматривайте классические скины Winamp <code>.wsz</code> и нативные пакеты <code>.w2p-skin</code>. Запуск Win2Pod с проверкой HTTPS-домена и без выполнения скриптов.",
@@ -848,7 +835,6 @@
     es: {
       brandSub: "Catálogo de temas",
       navCustom: "URL personalizada",
-      heroEyebrow: "Instalación en un clic vía win2pod://",
       heroTitle: "Dale un nuevo estilo a tu Win2Pod",
       heroDesc:
         "Explora skins clásicas de Winamp <code>.wsz</code> y paquetes nativos <code>.w2p-skin</code>. Abre Win2Pod directamente con verificación HTTPS y sin ejecución de scripts.",
