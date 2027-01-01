@@ -46,8 +46,18 @@ jobs:
               const ok = data.allowedHosts.includes(h) ||
                 data.allowedHostSuffixes.some(x => h.endsWith(x) && h.length > x.length);
               if (!ok) throw new Error('Disallowed host for ' + s.id + ': ' + h);
-              if (s.previewImage && !fs.existsSync(s.previewImage)) {
-                throw new Error('Missing previewImage: ' + s.previewImage);
+              if (s.previewImage) {
+                if (/^https:\/\//i.test(s.previewImage)) {
+                  const pu = new URL(s.previewImage);
+                  const ph = pu.hostname.toLowerCase();
+                  const pok = data.allowedHosts.includes(ph) ||
+                    data.allowedHostSuffixes.some(x => ph.endsWith(x) && ph.length > x.length);
+                  if (!pok) throw new Error('Disallowed previewImage host for ' + s.id + ': ' + ph);
+                } else if (/^http:\/\//i.test(s.previewImage)) {
+                  throw new Error('Non-HTTPS previewImage URL: ' + s.id);
+                } else if (!fs.existsSync(s.previewImage)) {
+                  throw new Error('Missing previewImage: ' + s.previewImage);
+                }
               }
             }
             console.log('Validated ' + data.skins.length + ' skins successfully.');

@@ -30,15 +30,6 @@
         <button id="openCustomBtn" class="btn btn-ghost" type="button" data-i18n="navCustom">
           自訂連結安裝
         </button>
-        <a
-          class="btn btn-ghost"
-          href="https://skins.webamp.org"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-i18n="navMuseum"
-        >
-          Webamp 博物館 ↗
-        </a>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="zh-TW">繁中</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -67,25 +58,34 @@
           </div>
         </div>
 
-        <div class="hero-card" aria-hidden="true">
-          <div class="mock-player">
-            <div class="mock-titlebar">
-              <span></span><span></span><span></span>
-              <div class="mock-title">WIN2POD // SKIN PREVIEW</div>
-            </div>
-            <div class="mock-display">
-              <div class="mock-bars">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-              <div class="mock-meta">
-                <strong>Ready for AirPlay 2</strong>
-                <span>.wsz · .w2p-skin</span>
-              </div>
-            </div>
-            <div class="mock-controls">
-              <span class="mock-pill">.wsz</span>
-              <span class="mock-pill">.w2p-skin</span>
-              <span class="mock-pill accent">win2pod://</span>
+        <div class="hero-card">
+          <div class="flow-card" aria-label="One-click install steps">
+            <div class="flow-head" data-i18n="flowTitle">一鍵安裝流程</div>
+            <ol class="flow-list">
+              <li class="flow-step">
+                <span class="flow-num">1</span>
+                <div class="flow-text">
+                  <strong data-i18n="flowStep1Title">選擇主題</strong>
+                  <span data-i18n="flowStep1Desc">瀏覽並點擊「一鍵安裝到 Win2Pod」</span>
+                </div>
+              </li>
+              <li class="flow-step">
+                <span class="flow-num">2</span>
+                <div class="flow-text">
+                  <strong data-i18n="flowStep2Title">喚醒 Win2Pod</strong>
+                  <span data-i18n="flowStep2Desc">允許瀏覽器開啟應用程式</span>
+                </div>
+              </li>
+              <li class="flow-step">
+                <span class="flow-num">3</span>
+                <div class="flow-text">
+                  <strong data-i18n="flowStep3Title">確認套用</strong>
+                  <span data-i18n="flowStep3Desc">在確認框核對網域與檔名即可完成</span>
+                </div>
+              </li>
+            </ol>
+            <div class="flow-note" data-i18n="flowNote">
+              首次使用請先啟動一次 Win2Pod 以註冊 <code>win2pod://</code>
             </div>
           </div>
         </div>
@@ -131,6 +131,12 @@
 
         <div id="skinGrid" class="skin-grid" aria-live="polite"></div>
 
+        <div id="loadMoreWrap" class="load-more-wrap hidden">
+          <button id="loadMoreBtn" class="btn btn-secondary" type="button" data-i18n="btnLoadMore">
+            載入更多佈景主題
+          </button>
+        </div>
+
         <div id="emptyState" class="empty-state hidden">
           <h3 data-i18n="emptyTitle">找不到符合條件的佈景主題</h3>
           <p data-i18n="emptyDesc">請嘗試其他關鍵字、切換分類，或直接貼上來自 Webamp 的 .wsz 連結安裝。</p>
@@ -138,31 +144,6 @@
             重設篩選條件
           </button>
         </div>
-      </div>
-    </section>
-
-    <section class="guide-section">
-      <div class="container guide-grid">
-        <article class="guide-card">
-          <h2 data-i18n="howTitle">如何使用一鍵安裝</h2>
-          <ol class="steps">
-            <li data-i18n="howStep1">先啟動一次新版 Win2Pod，程式會自動註冊 <code>win2pod://</code> 協定。</li>
-            <li data-i18n="howStep2">點擊主題卡片的「一鍵安裝到 Win2Pod」，並允許瀏覽器開啟應用程式。</li>
-            <li data-i18n="howStep3">在 Win2Pod 的安裝確認框檢視來源網域與檔名，確認後即自動下載套用。</li>
-          </ol>
-        </article>
-
-        <article class="guide-card">
-          <h2 data-i18n="submitTitle">想上架更多佈景主題？</h2>
-          <p data-i18n="submitDesc">
-            主題索引由 <code>website/data/skins.json</code> 驅動，方便透過 Pull Request 新增已驗證的
-            <code>.wsz</code> 或 <code>.w2p-skin</code> 條目。網站為純靜態架構，可直接部署到 GitHub Pages 或 Cloudflare Pages。
-          </p>
-          <div class="guide-links">
-            <span class="badge badge-ok" data-i18n="badgeZeroScript">純資料驅動 · 零腳本執行</span>
-            <span class="badge" data-i18n="badgeSizeCap">檔案上限 15 MB</span>
-          </div>
-        </article>
       </div>
     </section>
   </main>
@@ -194,31 +175,41 @@
       <button type="button" class="modal-close" data-close-modal="customModal" aria-label="Close">×</button>
       <h2 class="modal-title" data-i18n="customTitle">自訂 HTTPS 主題安裝</h2>
       <p class="modal-sub" data-i18n="customSub">
-        貼上來自白名單網域的 <code>.wsz</code> 或 <code>.w2p-skin</code> 直接下載連結，即時產生安全的 <code>win2pod://install</code> URI。
+        直接貼上 <code>skins.webamp.org/skin/...</code> 主題頁面網址，或白名單網域的 <code>.wsz</code>／<code>.w2p-skin</code> 下載連結，系統會自動轉換並帶入檔名。
       </p>
 
       <div class="field">
-        <label for="customUrl" data-i18n="customUrlLabel">下載網址（HTTPS）</label>
+        <label for="customUrl" data-i18n="customUrlLabel">主題頁面或下載網址（HTTPS）</label>
         <input
           id="customUrl"
           type="url"
-          placeholder="https://r2.webampskins.org/skins/..."
-          value="https://r2.webampskins.org/skins/1c72763f47ab5c0189f93e1e8def9245.wsz"
+          placeholder="https://skins.webamp.org/skin/..."
+          value="https://skins.webamp.org/skin/1c72763f47ab5c0189f93e1e8def9245/mini7.wsz"
         />
       </div>
 
       <div class="field">
-        <label for="customName" data-i18n="customNameLabel">安裝檔名（.wsz 或 .w2p-skin）</label>
+        <label for="customName" data-i18n="customNameLabel">安裝檔名（自動帶入，可自行修改）</label>
         <input id="customName" type="text" placeholder="my-skin.wsz" value="mini7.wsz" />
       </div>
 
       <div id="customValidation" class="validation-box ok"></div>
 
-      <pre id="customUriPreview" class="uri-preview"></pre>
+      <div class="uri-box">
+        <pre id="customUriPreview" class="uri-preview"></pre>
+        <button
+          id="customCopyBtn"
+          class="uri-copy-btn"
+          type="button"
+          title="複製 URI"
+          aria-label="複製 URI"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
 
       <div class="modal-actions">
         <a id="customInstallBtn" class="btn btn-primary" href="#" data-i18n="btnInstall">一鍵安裝到 Win2Pod</a>
-        <button id="customCopyBtn" class="btn btn-secondary" type="button" data-i18n="btnCopyUri">複製 URI</button>
       </div>
     </div>
   </dialog>
