@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-01",
+  "allowedHosts": [
+    "r2.webampskins.org",
+    "cdn.webampskins.org",
+    "skins.webamp.org",
+    "archive.org"
+  ],
+  "allowedHostSuffixes": [
+    ".webampskins.org",
+    ".archive.org"
+  ],
+  "skins": [
+    {
+      "id": "mini7-wsz",
+      "name": "Mini7",
+      "fileName": "mini7.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": true,
+      "author": "Webamp Skin Museum",
+      "version": "1.0",
+      "downloadUrl": "https://r2.webampskins.org/skins/1c72763f47ab5c0189f93e1e8def9245.wsz",
+      "previewImage": "assets/previews/mini7-wsz.png",
+      "sourcePage": "https://skins.webamp.org/skin/1c72763f47ab5c0189f93e1e8def9245/mini7.wsz/",
+      "description": {
+        "zh-TW": "精巧俐落的經典 Winamp .wsz 佈景主題，已驗證支援 Win2Pod 一鍵安裝、播放器與 EQ 貼圖套用。",
+        "en": "A compact classic Winamp .wsz skin verified for Win2Pod one-click installation with main player and EQ textures."
+      },
+      "tags": ["classic", "compact", "dark", "verified"],
+      "palette": ["#161922", "#2e3648", "#58a6ff", "#4be3b5", "#f0f4fa"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "base-291",
+      "name": "Winamp Classic 2.91",
+      "fileName": "base-2.91.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": true,
+      "author": "Nullsoft",
+      "version": "2.91",
+      "downloadUrl": "https://r2.webampskins.org/skins/5e4f10275dcb1fb211d4a8b4f1bda236.wsz",
+      "previewImage": "assets/previews/base-291.png",
+      "sourcePage": "https://skins.webamp.org/skin/5e4f10275dcb1fb211d4a8b4f1bda236/base-2.91.wsz/",
+      "description": {
+        "zh-TW": "最經典的原廠 Winamp 2.91 預設外觀，黑灰金屬面板配上招牌螢光綠頻譜分析儀。",
+        "en": "The iconic original Nullsoft Winamp 2.91 default skin featuring brushed slate panels and green spectrum bars."
+      },
+      "tags": ["classic", "official", "retro", "verified"],
+      "palette": ["#1f222a", "#3a404c", "#00d455", "#f0c419", "#d8dee9"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "winamp5-classified",
+      "name": "Winamp5 Classified",
+      "fileName": "Winamp5_Classified_v5.5.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": true,
+      "author": "Winamp Community",
+      "version": "5.5",
+      "downloadUrl": "https://r2.webampskins.org/skins/b0fb83cc20af3abe264291bb17fb2a13.wsz",
+      "previewImage": "assets/previews/winamp5-classified.png",
+      "sourcePage": "https://skins.webamp.org/skin/b0fb83cc20af3abe264291bb17fb2a13/Winamp5_Classified_v5.5.wsz/",
+      "description": {
+        "zh-TW": "將 Winamp 5 Modern 經典銀藍介面移植到輕量 .wsz 格式，耐看且辨識度高。",
+        "en": "Brings the beloved Winamp 5 Modern silver-and-blue look to the lightweight classic .wsz format."
+      },
+      "tags": ["classic", "modern-port", "clean", "verified"],
+      "palette": ["#272f3c", "#4b596e", "#76a8e5", "#d3dfee", "#141923"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "winamp3-classified",
+      "name": "Winamp3 Classified",
+      "fileName": "Winamp3_Classified_v5.5.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": false,
+      "author": "Winamp Community",
+      "version": "5.5",
+      "downloadUrl": "https://r2.webampskins.org/skins/cd251187a5e6ff54ce938d26f1f2de02.wsz",
+      "previewImage": "assets/previews/winamp3-classified.png",
+      "sourcePage": "https://skins.webamp.org/skin/cd251187a5e6ff54ce938d26f1f2de02/Winamp3_Classified_v5.5.wsz/",
+      "description": {
+        "zh-TW": "重現 Winamp 3 時代標誌性的冷灰質感與細緻按鍵比例，保留完整 .wsz 相容性。",
+        "en": "Recreates the signature cool-grey styling of Winamp 3 in classic .wsz form."
+      },
+      "tags": ["classic", "winamp3", "grey", "verified"],
+      "palette": ["#2d333b", "#596370", "#9db4cc", "#e2e8f0", "#181c22"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "bento-classified",
+      "name": "Bento Classified",
+      "fileName": "Bento_Classified.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": true,
+      "author": "Winamp Community",
+      "version": "1.0",
+      "downloadUrl": "https://r2.webampskins.org/skins/d6010aa35bed659bc1311820daa4b341.wsz",
+      "previewImage": "assets/previews/bento-classified.png",
+      "sourcePage": "https://skins.webamp.org/skin/d6010aa35bed659bc1311820daa4b341/Bento_Classified.wsz/",
+      "description": {
+        "zh-TW": "致敬 Winamp 5.5 預設 Bento 面板的暗色金屬質感設計，搭配清晰柔和的青藍顯示字體。",
+        "en": "Inspired by Winamp 5.5's iconic Bento interface with dark metallic surfaces and crisp cyan-blue accents."
+      },
+      "tags": ["classic", "bento", "dark", "verified"],
+      "palette": ["#181c24", "#2c3442", "#68b5e8", "#a4d4f5", "#0d1016"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "zelda-amp-3",
+      "name": "Zelda Amp 3",
+      "fileName": "Zelda_Amp_3.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": false,
+      "author": "Webamp Skin Museum",
+      "version": "3.0",
+      "downloadUrl": "https://r2.webampskins.org/skins/d770a634cc1ab252cfb16c64f4f5f616.wsz",
+      "previewImage": "assets/previews/zelda-amp-3.png",
+      "sourcePage": "https://skins.webamp.org/skin/d770a634cc1ab252cfb16c64f4f5f616/Zelda_Amp_3.wsz/",
+      "description": {
+        "zh-TW": "復古薩爾達主題經典皮膚，融合金色三角與森林綠元素，濃濃 90 年代遊戲懷舊味。",
+        "en": "A nostalgic Legend of Zelda classic skin blending gold Triforce highlights with deep forest green tones."
+      },
+      "tags": ["classic", "gaming", "retro", "verified"],
+      "palette": ["#1c3222", "#34593d", "#e5c158", "#65c466", "#f4ecd0"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "deus-ex-amp",
+      "name": "Deus Ex Amp",
+      "fileName": "Deus_Ex_Amp_by_AJ.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": false,
+      "author": "AJ",
+      "version": "1.0",
+      "downloadUrl": "https://r2.webampskins.org/skins/971c1afc05b56f5160903d0748b73239.wsz",
+      "previewImage": "assets/previews/deus-ex-amp.png",
+      "sourcePage": "https://skins.webamp.org/skin/971c1afc05b56f5160903d0748b73239/Deus_Ex_Amp_by_AJ.wsz/",
+      "description": {
+        "zh-TW": "以《Deus Ex》賽博龐克 HUD 為靈感，深邃藍黑底色搭配硬派科幻線條。",
+        "en": "Cyberpunk HUD styling inspired by Deus Ex with deep midnight-blue panels and sharp sci-fi accents."
+      },
+      "tags": ["classic", "gaming", "cyberpunk", "verified"],
+      "palette": ["#0d1726", "#1d314d", "#4ca1f0", "#7cc7ff", "#dcebff"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "microchip-2",
+      "name": "Microchip 2",
+      "fileName": "Microchip_2.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": false,
+      "author": "Webamp Skin Museum",
+      "version": "2.0",
+      "downloadUrl": "https://r2.webampskins.org/skins/03a967351bc69b83a3c063782997d434.wsz",
+      "previewImage": "assets/previews/microchip-2.png",
+      "sourcePage": "https://skins.webamp.org/skin/03a967351bc69b83a3c063782997d434/Microchip_2.wsz/",
+      "description": {
+        "zh-TW": "電路板與微晶片風格經典主題，呈現俐落俐落的硬體工程美學。",
+        "en": "A crisp hardware-inspired circuit board skin from the classic Winamp era."
+      },
+      "tags": ["classic", "tech", "retro", "verified"],
+      "palette": ["#162426", "#274144", "#5cd1a8", "#f0b44c", "#e4f2ef"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "fallout-pipboy-2000",
+      "name": "Fallout Pip-Boy 2000",
+      "fileName": "Fallout_PipBoy_2000.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": true,
+      "author": "Webamp Skin Museum",
+      "version": "1.2",
+      "downloadUrl": "https://r2.webampskins.org/skins/80fb8e391fc925f297174a8fd9c5b6ad.wsz",
+      "previewImage": "assets/previews/fallout-pipboy-2000.png",
+      "sourcePage": "https://skins.webamp.org/skin/80fb8e391fc925f297174a8fd9c5b6ad/Fallout%20-%20Pip%20Boy%202000%201.2.wsz/",
+      "description": {
+        "zh-TW": "重現《異塵餘生》Pip-Boy 2000 單色磷光終端機質感，復古廢土風格極具辨識度。",
+        "en": "Classic Fallout Pip-Boy 2000 terminal theme featuring iconic phosphor-green CRT aesthetics."
+      },
+      "tags": ["classic", "gaming", "retro", "crt", "verified"],
+      "palette": ["#1a1f16", "#2f3a26", "#66f26b", "#c5a95e", "#e0f5dc"],
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "doom-ii-amp",
+      "name": "DOOM II Amp",
+      "fileName": "DOOM_II_AMP_update.wsz",
+      "format": "wsz",
+      "category": "classic",
+      "featured": false,
+      "author": "Webamp Skin Museum",
+      "version": "1.1",
+      "downloadUrl": "https://r2.webampskins.org/skins/93220dd1556a346036d200a8df07b35f.wsz",
+      "previewImage": "assets/previews/doom-ii-amp.png",
+      "sourcePage": "https://skins.webamp.org/skin/93220dd1556a346036d200a8df07b35f/DOOM_II_AMP_update.wsz/",
+      "description": {
+        "zh-TW": "經典《DOOM II》工業金屬與像素風介面，致敬 90 年代 PC 射擊遊戲傳奇。",
+        "en": "Classic DOOM II industrial metal and pixel-art skin paying homage to the 90s PC FPS legend."
+      },
+      "tags": ["classic", "gaming", "pixel", "verified"],
+      "palette": ["#241f1c", "#473b35", "#d94f3d", "#e8a541", "#e6dcd5"],
+      "addedAt": "2027-01-01"
+    }
+  ]
+}

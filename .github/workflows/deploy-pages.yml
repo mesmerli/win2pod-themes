@@ -1,0 +1,66 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate JS, catalog schema, and preview assets
+        run: |
+          node --check app.js
+          node -e "
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('data/skins.json', 'utf8'));
+            if (!Array.isArray(data.skins) || data.skins.length === 0) {
+              throw new Error('data/skins.json must contain a non-empty skins array');
+            }
+            for (const s of data.skins) {
+              const u = new URL(s.downloadUrl);
+              if (u.protocol !== 'https:') throw new Error('Non-HTTPS URL: ' + s.id);
+              const h = u.hostname.toLowerCase();
+              const ok = data.allowedHosts.includes(h) ||
+                data.allowedHostSuffixes.some(x => h.endsWith(x) && h.length > x.length);
+              if (!ok) throw new Error('Disallowed host for ' + s.id + ': ' + h);
+              if (s.previewImage && !fs.existsSync(s.previewImage)) {
+                throw new Error('Missing previewImage: ' + s.previewImage);
+              }
+            }
+            console.log('Validated ' + data.skins.length + ' skins successfully.');
+          "
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
