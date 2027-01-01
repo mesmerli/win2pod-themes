@@ -72,39 +72,41 @@
 
     <section id="catalog" class="catalog-section">
       <div class="container">
-        <div class="toolbar">
-          <div class="search-wrap">
-            <input
-              id="searchInput"
-              type="search"
-              data-i18n-placeholder="searchPlaceholder"
-              placeholder="搜尋主題名稱、作者或標籤..."
-              autocomplete="off"
-            />
+        <div class="catalog-sticky">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input
+                id="searchInput"
+                type="search"
+                data-i18n-placeholder="searchPlaceholder"
+                placeholder="搜尋主題名稱、作者或標籤..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-pills" role="tablist" aria-label="Theme filters">
+              <button type="button" class="pill active" data-filter="all" data-i18n="filterAll">全部</button>
+              <button type="button" class="pill" data-filter="featured" data-i18n="filterFeatured">精選</button>
+              <button type="button" class="pill" data-filter="wsz" data-i18n="filterWsz">經典 .wsz</button>
+              <button type="button" class="pill" data-filter="w2p-skin" data-i18n="filterNative">原生 .w2p-skin</button>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sr-only" data-i18n="sortLabel">排序</label>
+              <select id="sortSelect">
+                <option value="featured" data-i18n="sortFeatured">精選優先</option>
+                <option value="newest" data-i18n="sortNewest">最新上架</option>
+                <option value="name" data-i18n="sortName">名稱 A–Z</option>
+              </select>
+            </div>
           </div>
 
-          <div class="filter-pills" role="tablist" aria-label="Theme filters">
-            <button type="button" class="pill active" data-filter="all" data-i18n="filterAll">全部</button>
-            <button type="button" class="pill" data-filter="featured" data-i18n="filterFeatured">精選</button>
-            <button type="button" class="pill" data-filter="wsz" data-i18n="filterWsz">經典 .wsz</button>
-            <button type="button" class="pill" data-filter="w2p-skin" data-i18n="filterNative">原生 .w2p-skin</button>
+          <div class="catalog-meta">
+            <span id="resultCount"></span>
+            <span class="whitelist-note" data-i18n="whitelistNote">
+              下載來源僅限 HTTPS 白名單網域（webampskins.org / archive.org）
+            </span>
           </div>
-
-          <div class="sort-wrap">
-            <label for="sortSelect" class="sr-only" data-i18n="sortLabel">排序</label>
-            <select id="sortSelect">
-              <option value="featured" data-i18n="sortFeatured">精選優先</option>
-              <option value="newest" data-i18n="sortNewest">最新上架</option>
-              <option value="name" data-i18n="sortName">名稱 A–Z</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="catalog-meta">
-          <span id="resultCount"></span>
-          <span class="whitelist-note" data-i18n="whitelistNote">
-            下載來源僅限 HTTPS 白名單網域（webampskins.org / archive.org）
-          </span>
         </div>
 
         <div id="skinGrid" class="skin-grid" aria-live="polite"></div>

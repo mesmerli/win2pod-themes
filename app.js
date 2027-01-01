@@ -710,6 +710,15 @@
     }
   });
 
+  const headerEl = document.querySelector(".site-header");
+  function syncHeaderHeight() {
+    if (!headerEl) return;
+    document.documentElement.style.setProperty("--header-h", `${headerEl.offsetHeight}px`);
+  }
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+
   applyLanguage();
+  syncHeaderHeight();
   loadCatalog();
 })();
