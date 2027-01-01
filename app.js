@@ -9,143 +9,10 @@
   const ALLOWED_EXTENSIONS = [".wsz", ".w2p-skin"];
   const PAGE_SIZE = 24;
 
-  const I18N = {
-    "zh-TW": {
-      brandSub: "佈景主題下載中心",
-      navCustom: "自訂連結安裝",
-      heroEyebrow: "支援 win2pod:// 安全一鍵安裝",
-      heroTitle: "為你的 Win2Pod 換上新風格",
-      heroDesc:
-        "探索經典 Winamp <code>.wsz</code> 與原生 <code>.w2p-skin</code> 佈景主題。點擊即可透過 HTTPS 白名單驗證喚醒 Win2Pod 並安裝，零腳本執行、安全可預期。",
-      heroBrowse: "瀏覽佈景主題",
-      heroPaste: "貼上 .wsz 連結安裝",
-      flowTitle: "一鍵安裝流程",
-      flowStep1Title: "選擇主題",
-      flowStep1Desc: "瀏覽並點擊「一鍵安裝到 Win2Pod」",
-      flowStep2Title: "喚醒 Win2Pod",
-      flowStep2Desc: "允許瀏覽器開啟應用程式",
-      flowStep3Title: "確認套用",
-      flowStep3Desc: "在確認框核對網域與檔名即可完成",
-      flowNote: "首次使用請先啟動一次 Win2Pod 以註冊 <code>win2pod://</code>",
-      searchPlaceholder: "搜尋主題名稱、作者或標籤...",
-      filterAll: "全部",
-      filterFeatured: "精選",
-      filterWsz: "經典 .wsz",
-      filterNative: "原生 .w2p-skin",
-      sortLabel: "排序",
-      sortFeatured: "精選優先",
-      sortNewest: "最新上架",
-      sortName: "名稱 A–Z",
-      whitelistNote: "下載來源僅限 HTTPS 白名單網域（webampskins.org / archive.org）",
-      emptyTitle: "找不到符合條件的佈景主題",
-      emptyDesc: "請嘗試其他關鍵字、切換分類，或直接貼上來自 Webamp 的 .wsz 連結安裝。",
-      emptyReset: "重設篩選條件",
-      footerCopy: "Win2Pod Themes · 靜態佈景主題索引站",
-      footerHosts: "白名單網域",
-      customTitle: "自訂 HTTPS 主題安裝",
-      customSub:
-        "直接貼上 <code>skins.webamp.org/skin/...</code> 主題頁面網址，或白名單網域的 <code>.wsz</code>／<code>.w2p-skin</code> 下載連結，系統會自動轉換並帶入檔名。",
-      customUrlLabel: "主題頁面或下載網址（HTTPS）",
-      customNameLabel: "安裝檔名（自動帶入，可自行修改）",
-      btnInstall: "一鍵安裝到 Win2Pod",
-      btnCopyUri: "複製 URI",
-      btnShareLink: "分享主題",
-      shareCopyLink: "複製分享連結",
-      shareCopyUri: "複製安裝 URI",
-      btnDetails: "詳情",
-      btnSource: "來源頁面 ↗",
-      btnLoadMore: "載入更多佈景主題",
-      btnLoadMoreRemaining: (n) => `載入更多（尚有 ${n} 個）`,
-      badgeFeatured: "精選",
-      resultCount: (n) => `顯示 ${n} 個佈景主題`,
-      resultCountPaged: (shown, total) => `已顯示 ${shown} / ${total} 個佈景主題`,
-      copied: "已複製 win2pod:// URI",
-      copiedShare: "已複製分享連結",
-      copyFailed: "複製失敗，請手動選取複製",
-      loadError: "無法讀取 data/skins.json，請透過本地 HTTP 伺服器開啟網站。",
-      metaAuthor: "作者",
-      metaFile: "安裝檔名",
-      metaHost: "驗證網域",
-      metaVersion: "版本",
-      validOk: (host) => `已通過白名單驗證（${host}）`,
-      validConverted: (host) => `已自動轉換 Webamp 頁面連結並通過驗證（${host}）`,
-      errEmptyUrl: "請輸入 HTTPS 下載網址。",
-      errNotHttps: "下載網址必須使用 HTTPS 加密連線。",
-      errInvalidUrl: "網址格式不正確。",
-      errHostDenied: (host) => `網域「${host}」不在 Win2Pod 安全白名單內。`,
-      errBadName: "檔名必須以 .wsz 或 .w2p-skin 結尾，且不可包含路徑穿越字元。",
-      errUrlExt: "下載網址建議直接指向 .wsz 或 .w2p-skin 檔案。",
-    },
-    en: {
-      brandSub: "Theme Catalog & Downloader",
-      navCustom: "Custom URL",
-      heroEyebrow: "One-click install via win2pod://",
-      heroTitle: "Give Your Win2Pod a Fresh Look",
-      heroDesc:
-        "Browse classic Winamp <code>.wsz</code> skins and native <code>.w2p-skin</code> packs. Launch Win2Pod directly with HTTPS host verification and zero script execution.",
-      heroBrowse: "Browse Themes",
-      heroPaste: "Paste .wsz URL",
-      flowTitle: "One-Click Install Flow",
-      flowStep1Title: "Pick a Theme",
-      flowStep1Desc: "Click “Install in Win2Pod” on any card",
-      flowStep2Title: "Launch Win2Pod",
-      flowStep2Desc: "Allow your browser to open the app",
-      flowStep3Title: "Confirm & Apply",
-      flowStep3Desc: "Verify the host and filename in Win2Pod",
-      flowNote: "Launch Win2Pod once first to register <code>win2pod://</code>",
-      searchPlaceholder: "Search theme name, author, or tag...",
-      filterAll: "All",
-      filterFeatured: "Featured",
-      filterWsz: "Classic .wsz",
-      filterNative: "Native .w2p-skin",
-      sortLabel: "Sort",
-      sortFeatured: "Featured first",
-      sortNewest: "Newest",
-      sortName: "Name A–Z",
-      whitelistNote: "HTTPS allowlist only (webampskins.org / archive.org)",
-      emptyTitle: "No matching themes found",
-      emptyDesc: "Try another keyword, switch category, or paste a direct .wsz URL from Webamp.",
-      emptyReset: "Reset filters",
-      footerCopy: "Win2Pod Themes · Static Theme Catalog",
-      footerHosts: "Allowed hosts",
-      customTitle: "Install from Custom HTTPS URL",
-      customSub:
-        "Paste a <code>skins.webamp.org/skin/...</code> page URL or a direct allowlisted <code>.wsz</code> / <code>.w2p-skin</code> link — it will be auto-converted with the filename filled in.",
-      customUrlLabel: "Theme page or download URL (HTTPS)",
-      customNameLabel: "Filename (auto-filled, editable)",
-      btnInstall: "Install in Win2Pod",
-      btnCopyUri: "Copy URI",
-      btnShareLink: "Share theme",
-      shareCopyLink: "Copy share link",
-      shareCopyUri: "Copy install URI",
-      btnDetails: "Details",
-      btnSource: "Source Page ↗",
-      btnLoadMore: "Load More Themes",
-      btnLoadMoreRemaining: (n) => `Load More (${n} remaining)`,
-      badgeFeatured: "Featured",
-      resultCount: (n) => `${n} theme${n === 1 ? "" : "s"} shown`,
-      resultCountPaged: (shown, total) => `Showing ${shown} of ${total} themes`,
-      copied: "Copied win2pod:// URI",
-      copiedShare: "Copied share link",
-      copyFailed: "Copy failed — please copy manually",
-      loadError: "Could not load data/skins.json. Please serve this folder via a local HTTP server.",
-      metaAuthor: "Author",
-      metaFile: "Filename",
-      metaHost: "Verified Host",
-      metaVersion: "Version",
-      validOk: (host) => `Verified allowlisted host (${host})`,
-      validConverted: (host) => `Auto-converted Webamp page URL and verified (${host})`,
-      errEmptyUrl: "Please enter an HTTPS download URL.",
-      errNotHttps: "Download URL must use HTTPS.",
-      errInvalidUrl: "Invalid URL format.",
-      errHostDenied: (host) => `Host “${host}” is not in Win2Pod's allowlist.`,
-      errBadName: "Filename must end with .wsz or .w2p-skin with no path traversal.",
-      errUrlExt: "Download URL should point directly to a .wsz or .w2p-skin file.",
-    },
-  };
+  const { LANGUAGES, DICT, detectLanguage, saveLanguage } = window.W2P_I18N;
 
   const state = {
-    lang: "zh-TW",
+    lang: detectLanguage(),
     filter: "all",
     sort: "featured",
     query: "",
@@ -160,6 +27,7 @@
 
   const el = {
     grid: document.getElementById("skinGrid"),
+    langSelect: document.getElementById("langSelect"),
     loadMoreWrap: document.getElementById("loadMoreWrap"),
     loadMoreBtn: document.getElementById("loadMoreBtn"),
     empty: document.getElementById("emptyState"),
@@ -180,7 +48,8 @@
   };
 
   function t(key, ...args) {
-    const val = I18N[state.lang][key];
+    const bundle = DICT[state.lang] || DICT["en-US"];
+    const val = bundle[key] !== undefined ? bundle[key] : DICT["en-US"][key];
     return typeof val === "function" ? val(...args) : val ?? key;
   }
 
@@ -289,7 +158,16 @@
   function getLocalizedDesc(skin) {
     if (!skin.description) return "";
     if (typeof skin.description === "string") return skin.description;
-    return skin.description[state.lang] || skin.description["zh-TW"] || skin.description.en || "";
+    if (state.lang === "zh-Hant") {
+      return skin.description["zh-Hant"] || skin.description["zh-TW"] || skin.description["en-US"] || skin.description.en || "";
+    }
+    return (
+      skin.description[state.lang] ||
+      skin.description["en-US"] ||
+      skin.description.en ||
+      skin.description["zh-TW"] ||
+      ""
+    );
   }
 
   function getFilteredSkins() {
@@ -655,7 +533,7 @@
   }
 
   function applyLanguage() {
-    document.documentElement.lang = state.lang === "zh-TW" ? "zh-Hant" : "en";
+    document.documentElement.lang = state.lang;
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
       node.innerHTML = t(key);
@@ -667,9 +545,9 @@
       el.customCopyBtn.title = t("btnCopyUri");
       el.customCopyBtn.setAttribute("aria-label", t("btnCopyUri"));
     }
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.lang === state.lang);
-    });
+    if (el.langSelect) {
+      el.langSelect.value = state.lang;
+    }
     updateCustomInstaller();
     renderSkins();
   }
@@ -701,12 +579,16 @@
   }
 
   // Events
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.lang = btn.dataset.lang;
+  if (el.langSelect) {
+    el.langSelect.innerHTML = LANGUAGES.map(
+      (lang) => `<option value="${escapeHtml(lang.code)}">${escapeHtml(lang.label)}</option>`
+    ).join("");
+    el.langSelect.addEventListener("change", () => {
+      state.lang = el.langSelect.value;
+      saveLanguage(state.lang);
       applyLanguage();
     });
-  });
+  }
 
   document.querySelectorAll(".filter-pills .pill").forEach((pill) => {
     pill.addEventListener("click", () => {
@@ -788,10 +670,6 @@
   el.detailContent.addEventListener("error", handlePreviewImageError, true);
 
   document.getElementById("openCustomBtn").addEventListener("click", () => {
-    updateCustomInstaller();
-    el.customModal.showModal();
-  });
-  document.getElementById("heroCustomBtn").addEventListener("click", () => {
     updateCustomInstaller();
     el.customModal.showModal();
   });

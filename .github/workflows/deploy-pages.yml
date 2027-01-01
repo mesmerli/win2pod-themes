@@ -32,6 +32,7 @@ jobs:
 
       - name: Validate JS, catalog schema, and preview assets
         run: |
+          node --check i18n.js
           node --check app.js
           node -e "
             const fs = require('fs');

@@ -30,10 +30,7 @@
         <button id="openCustomBtn" class="btn btn-ghost" type="button" data-i18n="navCustom">
           自訂連結安裝
         </button>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="zh-TW">繁中</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
       </nav>
     </div>
   </header>
@@ -50,44 +47,28 @@
             探索經典 Winamp <code>.wsz</code> 與原生 <code>.w2p-skin</code> 佈景主題。
             點擊即可透過 HTTPS 白名單驗證喚醒 Win2Pod 並安裝，零腳本執行、安全可預期。
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#catalog" data-i18n="heroBrowse">瀏覽佈景主題</a>
-            <button id="heroCustomBtn" class="btn btn-secondary" type="button" data-i18n="heroPaste">
-              貼上 .wsz 連結安裝
-            </button>
-          </div>
         </div>
 
-        <div class="hero-card">
-          <div class="flow-card" aria-label="One-click install steps">
-            <div class="flow-head" data-i18n="flowTitle">一鍵安裝流程</div>
-            <ol class="flow-list">
-              <li class="flow-step">
-                <span class="flow-num">1</span>
-                <div class="flow-text">
-                  <strong data-i18n="flowStep1Title">選擇主題</strong>
-                  <span data-i18n="flowStep1Desc">瀏覽並點擊「一鍵安裝到 Win2Pod」</span>
-                </div>
-              </li>
-              <li class="flow-step">
-                <span class="flow-num">2</span>
-                <div class="flow-text">
-                  <strong data-i18n="flowStep2Title">喚醒 Win2Pod</strong>
-                  <span data-i18n="flowStep2Desc">允許瀏覽器開啟應用程式</span>
-                </div>
-              </li>
-              <li class="flow-step">
-                <span class="flow-num">3</span>
-                <div class="flow-text">
-                  <strong data-i18n="flowStep3Title">確認套用</strong>
-                  <span data-i18n="flowStep3Desc">在確認框核對網域與檔名即可完成</span>
-                </div>
-              </li>
-            </ol>
-            <div class="flow-note" data-i18n="flowNote">
-              首次使用請先啟動一次 Win2Pod 以註冊 <code>win2pod://</code>
-            </div>
-          </div>
+        <div class="flow-bar" aria-label="One-click install steps">
+          <ol class="flow-list">
+            <li class="flow-step">
+              <span class="flow-num">1</span>
+              <strong data-i18n="flowStep1Title">選擇主題</strong>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li class="flow-step">
+              <span class="flow-num">2</span>
+              <strong data-i18n="flowStep2Title">喚醒 Win2Pod</strong>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li class="flow-step">
+              <span class="flow-num">3</span>
+              <strong data-i18n="flowStep3Title">確認套用</strong>
+            </li>
+          </ol>
+          <span class="flow-note" data-i18n="flowNote">
+            首次使用請先啟動一次 Win2Pod 以註冊 <code>win2pod://</code>
+          </span>
         </div>
       </div>
     </section>
@@ -216,6 +197,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
