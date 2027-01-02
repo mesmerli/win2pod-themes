@@ -67,6 +67,13 @@
   const DICT = {
     "zh-Hant": {
       brandSub: "佈景主題下載中心",
+      navSpec: "自己做主題",
+      specTitle: ".w2p-skin 主題包規格書",
+      specSub: "你可以依照這份規格自行製作主題包，或點擊下方「一鍵複製規格書」直接貼給 AI 協助生成。",
+      specCopyBtn: "一鍵複製規格書（餵給 AI）",
+      specDownloadBtn: "下載 W2P_SKIN_SPEC.md",
+      specLoading: "載入規格書中...",
+      specError: "無法載入規格書，請直接點擊上方按鈕下載。",
       navCustom: "自訂連結安裝",
       heroTitle: "為你的 Win2Pod Bridge 換上新風格",
       heroDesc: "挑一款喜歡的主題樣式，點一下直接換裝。",
@@ -127,6 +134,13 @@
     },
     "zh-Hans": {
       brandSub: "主题下载中心",
+      navSpec: "自己做主题",
+      specTitle: ".w2p-skin 主题包规格书",
+      specSub: "你可以按照这份规格自己制作主题包，或点击下方「一键复制规格书」直接贴给 AI 协助生成。",
+      specCopyBtn: "一键复制规格书（喂给 AI）",
+      specDownloadBtn: "下载 W2P_SKIN_SPEC.md",
+      specLoading: "正在加载规格书...",
+      specError: "无法加载规格书，请直接点击上方按钮下载。",
       navCustom: "自定义链接安装",
       heroTitle: "为你的 Win2Pod Bridge 换上新风格",
       heroDesc: "挑一款喜欢的主题样式，点一下直接换装。",
@@ -187,6 +201,13 @@
     },
     "en-US": {
       brandSub: "Theme Catalog & Downloader",
+      navSpec: "Make a Theme",
+      specTitle: ".w2p-skin Theme Pack Spec",
+      specSub: "Build your own theme pack using this spec, or copy it in one click and paste it into AI to generate one for you.",
+      specCopyBtn: "Copy Spec (for AI)",
+      specDownloadBtn: "Download W2P_SKIN_SPEC.md",
+      specLoading: "Loading spec...",
+      specError: "Could not load the spec. Please use the download button above.",
       navCustom: "Custom URL",
       heroTitle: "Give Your Win2Pod Bridge a Fresh Look",
       heroDesc: "Pick a theme you like and apply it in one click.",
@@ -247,6 +268,13 @@
     },
     fr: {
       brandSub: "Catalogue de thèmes",
+      navSpec: "Créer un thème",
+      specTitle: "Spécification .w2p-skin",
+      specSub: "Créez votre propre thème à partir de cette spécification, ou copiez-la en un clic pour demander à une IA de le générer.",
+      specCopyBtn: "Copier (pour l'IA)",
+      specDownloadBtn: "Télécharger W2P_SKIN_SPEC.md",
+      specLoading: "Chargement...",
+      specError: "Impossible de charger la spécification. Utilisez le bouton de téléchargement.",
       navCustom: "URL personnalisée",
       heroTitle: "Donnez un nouveau look à Win2Pod",
       heroDesc:
@@ -308,6 +336,13 @@
     },
     de: {
       brandSub: "Theme-Katalog & Download",
+      navSpec: "Eigenes Design",
+      specTitle: ".w2p-skin-Spezifikation",
+      specSub: "Erstelle dein eigenes Theme nach dieser Spezifikation oder kopiere sie mit einem Klick für eine KI.",
+      specCopyBtn: "Für KI kopieren",
+      specDownloadBtn: "W2P_SKIN_SPEC.md herunterladen",
+      specLoading: "Spezifikation wird geladen...",
+      specError: "Spezifikation konnte nicht geladen werden. Bitte oben herunterladen.",
       navCustom: "Eigene URL",
       heroTitle: "Verleihe deinem Win2Pod einen neuen Look",
       heroDesc:
@@ -369,6 +404,13 @@
     },
     it: {
       brandSub: "Catalogo temi e download",
+      navSpec: "Crea un tema",
+      specTitle: "Specifiche .w2p-skin",
+      specSub: "Crea il tuo tema seguendo queste specifiche oppure copiale con un clic e incollale nell'IA.",
+      specCopyBtn: "Copia specifiche (per IA)",
+      specDownloadBtn: "Scarica W2P_SKIN_SPEC.md",
+      specLoading: "Caricamento specifiche...",
+      specError: "Impossibile caricare le specifiche. Usa il pulsante di download qui sopra.",
       navCustom: "URL personalizzato",
       heroTitle: "Dai un nuovo stile al tuo Win2Pod",
       heroDesc:
@@ -430,6 +472,13 @@
     },
     ja: {
       brandSub: "テーマカタログ & ダウンロード",
+      navSpec: "テーマを作る",
+      specTitle: ".w2p-skin テーマ仕様書",
+      specSub: "この仕様に沿って自作することも、「仕様書をコピー」して AI に渡して生成することもできます。",
+      specCopyBtn: "仕様書をコピー（AI用）",
+      specDownloadBtn: "W2P_SKIN_SPEC.md をダウンロード",
+      specLoading: "仕様書を読み込み中...",
+      specError: "仕様書を読み込めませんでした。上のボタンからダウンロードしてください。",
       navCustom: "カスタム URL",
       heroTitle: "Win2Pod を新しいデザインに",
       heroDesc:
@@ -491,6 +540,13 @@
     },
     ko: {
       brandSub: "테마 카탈로그 & 다운로드",
+      navSpec: "테마 만들기",
+      specTitle: ".w2p-skin 테마 사양서",
+      specSub: "이 사양서에 따라 직접 테마를 만들거나, 한 번의 클릭으로 복사해 AI에게 전달해 생성할 수 있습니다.",
+      specCopyBtn: "사양서 복사 (AI용)",
+      specDownloadBtn: "W2P_SKIN_SPEC.md 다운로드",
+      specLoading: "사양서 불러오는 중...",
+      specError: "사양서를 불러올 수 없습니다. 위 버튼으로 다운로드해 주세요.",
       navCustom: "사용자 지정 URL",
       heroTitle: "Win2Pod에 새로운 스타일을 입혀보세요",
       heroDesc:
@@ -552,6 +608,13 @@
     },
     "pt-BR": {
       brandSub: "Catálogo de temas",
+      navSpec: "Criar um tema",
+      specTitle: "Especificação .w2p-skin",
+      specSub: "Crie o seu próprio tema com esta especificação ou copie-a com um clique para pedir a uma IA.",
+      specCopyBtn: "Copiar (para IA)",
+      specDownloadBtn: "Baixar W2P_SKIN_SPEC.md",
+      specLoading: "Carregando especificação...",
+      specError: "Não foi possível carregar. Use o botão de download acima.",
       navCustom: "URL personalizada",
       heroTitle: "Dê um novo visual ao seu Win2Pod",
       heroDesc:
@@ -613,6 +676,13 @@
     },
     "pt-PT": {
       brandSub: "Catálogo de temas",
+      navSpec: "Criar um tema",
+      specTitle: "Especificação .w2p-skin",
+      specSub: "Crie o seu próprio tema com esta especificação ou copie-a com um clique para pedir a uma IA.",
+      specCopyBtn: "Copiar (para IA)",
+      specDownloadBtn: "Baixar W2P_SKIN_SPEC.md",
+      specLoading: "Carregando especificação...",
+      specError: "Não foi possível carregar. Use o botão de download acima.",
       navCustom: "URL personalizada",
       heroTitle: "Dê um novo aspeto ao seu Win2Pod",
       heroDesc:
@@ -674,6 +744,13 @@
     },
     "id-ID": {
       brandSub: "Katalog & Unduhan Tema",
+      navSpec: "Bikin Tema",
+      specTitle: "Spesifikasi .w2p-skin",
+      specSub: "Buat tema sendiri sesuai spesifikasi ini, atau salin sekali klik lalu tempel ke AI untuk dibuatkan.",
+      specCopyBtn: "Salin Spesifikasi (untuk AI)",
+      specDownloadBtn: "Unduh W2P_SKIN_SPEC.md",
+      specLoading: "Memuat spesifikasi...",
+      specError: "Gagal memuat spesifikasi. Silakan unduh lewat tombol di atas.",
       navCustom: "URL Kustom",
       heroTitle: "Beri Win2Pod Tampilan Baru",
       heroDesc:
@@ -735,6 +812,13 @@
     },
     "vi-VN": {
       brandSub: "Danh mục & Tải giao diện",
+      navSpec: "Tự làm giao diện",
+      specTitle: "Đặc tả gói giao diện .w2p-skin",
+      specSub: "Tự tạo giao diện theo đặc tả này, hoặc sao chép một chạm rồi dán cho AI tạo giúp.",
+      specCopyBtn: "Sao chép (cho AI)",
+      specDownloadBtn: "Tải W2P_SKIN_SPEC.md",
+      specLoading: "Đang tải đặc tả...",
+      specError: "Không thể tải đặc tả. Vui lòng nhấn nút tải xuống ở trên.",
       navCustom: "URL tùy chỉnh",
       heroTitle: "Làm mới giao diện cho Win2Pod",
       heroDesc:
@@ -796,6 +880,13 @@
     },
     ru: {
       brandSub: "Каталог тем оформления",
+      navSpec: "Своя тема",
+      specTitle: "Спецификация .w2p-skin",
+      specSub: "Создайте свою тему по этой спецификации или скопируйте её в один клик и отправьте ИИ.",
+      specCopyBtn: "Копировать (для ИИ)",
+      specDownloadBtn: "Скачать W2P_SKIN_SPEC.md",
+      specLoading: "Загрузка спецификации...",
+      specError: "Не удалось загрузить. Используйте кнопку скачивания выше.",
       navCustom: "Свой URL",
       heroTitle: "Новый облик для вашего Win2Pod",
       heroDesc:
@@ -857,6 +948,13 @@
     },
     es: {
       brandSub: "Catálogo de temas",
+      navSpec: "Criar um tema",
+      specTitle: "Especificação .w2p-skin",
+      specSub: "Crie o seu próprio tema com esta especificação ou copie-a com um clique para pedir a uma IA.",
+      specCopyBtn: "Copiar (para IA)",
+      specDownloadBtn: "Baixar W2P_SKIN_SPEC.md",
+      specLoading: "Carregando especificação...",
+      specError: "Não foi possível carregar. Use o botão de download acima.",
       navCustom: "URL personalizada",
       heroTitle: "Dale un nuevo estilo a tu Win2Pod",
       heroDesc:

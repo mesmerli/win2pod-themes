@@ -58,6 +58,9 @@
       </div>
 
       <nav class="header-actions" aria-label="Primary">
+        <button id="openSpecBtn" class="btn btn-ghost" type="button" data-i18n="navSpec">
+          自己做主題
+        </button>
         <button id="openCustomBtn" class="btn btn-ghost" type="button" data-i18n="navCustom">
           自訂連結安裝
         </button>
@@ -203,6 +206,22 @@
       <div class="modal-actions">
         <a id="customInstallBtn" class="btn btn-primary" href="#" data-i18n="btnInstall">一鍵安裝到 Win2Pod</a>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Skin Spec Modal -->
+  <dialog id="specModal" class="modal modal-wide">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal="specModal" aria-label="Close">×</button>
+      <h2 class="modal-title" data-i18n="specTitle">.w2p-skin 主題包規格書</h2>
+      <p class="modal-sub" data-i18n="specSub">
+        你可以依照這份規格自行製作主題包，或點擊下方「一鍵複製規格書」直接貼給 AI 協助生成。
+      </p>
+      <div class="spec-actions">
+        <button id="specCopyBtn" class="btn btn-primary" type="button" data-i18n="specCopyBtn">一鍵複製規格書（餵給 AI）</button>
+        <a id="specDownloadBtn" class="btn btn-secondary" href="docs/W2P_SKIN_SPEC.zh-Hant.md" download="W2P_SKIN_SPEC.zh-Hant.md" data-i18n="specDownloadBtn">下載 W2P_SKIN_SPEC.md</a>
+      </div>
+      <pre id="specContent" class="spec-preview" data-i18n="specLoading">載入規格書中...</pre>
     </div>
   </dialog>
 

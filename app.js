@@ -40,6 +40,10 @@
     detailModal: document.getElementById("detailModal"),
     detailContent: document.getElementById("detailContent"),
     customModal: document.getElementById("customModal"),
+    specModal: document.getElementById("specModal"),
+    specContent: document.getElementById("specContent"),
+    specCopyBtn: document.getElementById("specCopyBtn"),
+    specDownloadBtn: document.getElementById("specDownloadBtn"),
     customUrl: document.getElementById("customUrl"),
     customName: document.getElementById("customName"),
     customValidation: document.getElementById("customValidation"),
@@ -707,6 +711,63 @@
   el.grid.addEventListener("error", handlePreviewImageError, true);
   el.detailContent.addEventListener("error", handlePreviewImageError, true);
 
+  const openSpecBtn = document.getElementById("openSpecBtn");
+  const specTextCache = new Map();
+
+  function getSpecFileName(lang) {
+    return `W2P_SKIN_SPEC.${lang}.md`;
+  }
+
+  async function loadSpecText() {
+    const lang = state.lang || "en-US";
+    const candidates = [lang, "en-US", "zh-Hant"];
+
+    if (specTextCache.has(lang)) {
+      const cached = specTextCache.get(lang);
+      if (el.specContent) el.specContent.textContent = cached.text;
+      if (el.specDownloadBtn) {
+        el.specDownloadBtn.href = `docs/${cached.fileName}`;
+        el.specDownloadBtn.download = cached.fileName;
+      }
+      return cached.text;
+    }
+
+    for (const code of candidates) {
+      const fileName = getSpecFileName(code);
+      try {
+        const res = await fetch(`docs/${fileName}`);
+        if (!res.ok) continue;
+        const text = await res.text();
+        specTextCache.set(lang, { text, fileName });
+        if (el.specContent) el.specContent.textContent = text;
+        if (el.specDownloadBtn) {
+          el.specDownloadBtn.href = `docs/${fileName}`;
+          el.specDownloadBtn.download = fileName;
+        }
+        return text;
+      } catch {
+        // try next fallback
+      }
+    }
+
+    if (el.specContent) el.specContent.textContent = t("specError");
+    return "";
+  }
+
+  if (openSpecBtn && el.specModal) {
+    openSpecBtn.addEventListener("click", () => {
+      el.specModal.showModal();
+      loadSpecText();
+    });
+  }
+
+  if (el.specCopyBtn) {
+    el.specCopyBtn.addEventListener("click", async () => {
+      const text = await loadSpecText();
+      if (text) copyText(text, "已複製規格書");
+    });
+  }
+
   document.getElementById("openCustomBtn").addEventListener("click", () => {
     updateCustomInstaller();
     el.customModal.showModal();
@@ -732,7 +793,7 @@
     });
   });
 
-  [el.detailModal, el.customModal].forEach((dialog) => {
+  [el.detailModal, el.customModal, el.specModal].filter(Boolean).forEach((dialog) => {
     dialog.addEventListener("click", (ev) => {
       if (ev.target === dialog) dialog.close();
     });
