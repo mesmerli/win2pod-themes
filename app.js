@@ -14,10 +14,11 @@
   const state = {
     lang: detectLanguage(),
     filter: "all",
-    sort: "featured",
+    sort: "random",
     query: "",
     visibleCount: PAGE_SIZE,
     customNameManuallyEdited: false,
+    shuffleOrder: new Map(),
     catalog: {
       allowedHosts: DEFAULT_ALLOWED_HOSTS,
       allowedHostSuffixes: DEFAULT_ALLOWED_SUFFIXES,
@@ -34,6 +35,7 @@
     resultCount: document.getElementById("resultCount"),
     search: document.getElementById("searchInput"),
     sort: document.getElementById("sortSelect"),
+    shuffleBtn: document.getElementById("shuffleBtn"),
     emptyReset: document.getElementById("emptyResetBtn"),
     detailModal: document.getElementById("detailModal"),
     detailContent: document.getElementById("detailContent"),
@@ -170,6 +172,15 @@
     );
   }
 
+  function buildShuffleOrder(skins) {
+    const ids = skins.map((s) => s.id);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    state.shuffleOrder = new Map(ids.map((id, idx) => [id, idx]));
+  }
+
   function getFilteredSkins() {
     const q = state.query.trim().toLowerCase();
     let list = state.catalog.skins.filter((skin) => {
@@ -190,9 +201,16 @@
       return haystack.includes(q);
     });
 
+    if (state.sort === "random" && state.shuffleOrder.size !== state.catalog.skins.length) {
+      buildShuffleOrder(state.catalog.skins);
+    }
+
     list = [...list].sort((a, b) => {
       if (state.sort === "name") return a.name.localeCompare(b.name);
       if (state.sort === "newest") return (b.addedAt || "").localeCompare(a.addedAt || "");
+      if (state.sort === "random") {
+        return (state.shuffleOrder.get(a.id) ?? 0) - (state.shuffleOrder.get(b.id) ?? 0);
+      }
       return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
     });
 
@@ -244,7 +262,7 @@
 
         return `
           <article class="skin-card" data-skin-id="${escapeHtml(skin.id)}">
-            <div class="skin-preview" data-open-detail="${escapeHtml(skin.id)}" style="background:${getPreviewBackground(skin.palette)}">
+            <div class="skin-preview" data-open-detail="${escapeHtml(skin.id)}" title="${escapeHtml(t("btnDetails"))}" style="background:${getPreviewBackground(skin.palette)}">
               ${
                 previewSrc
                   ? `<img class="preview-img" src="${escapeHtml(previewSrc)}" alt="${escapeHtml(skin.name)} preview" loading="lazy" /><div class="preview-scrim"></div>`
@@ -265,7 +283,6 @@
               <div class="tag-row">${tags}</div>
               <div class="skin-actions">
                 <a class="btn btn-primary" href="${escapeHtml(uri)}">${escapeHtml(t("btnInstall"))}</a>
-                <button class="btn btn-secondary" type="button" data-open-detail="${escapeHtml(skin.id)}">${escapeHtml(t("btnDetails"))}</button>
               </div>
             </div>
           </article>
@@ -281,11 +298,22 @@
     return url.toString();
   }
 
-  function updateShareParam(skinId) {
+  let detailHistoryPushed = false;
+  let closingFromPopstate = false;
+
+  function updateShareParam(skinId, push = false) {
     try {
       const url = new URL(window.location.href);
-      if (skinId) url.searchParams.set("skin", skinId);
-      else url.searchParams.delete("skin");
+      if (skinId) {
+        url.searchParams.set("skin", skinId);
+        if (push && !detailHistoryPushed) {
+          history.pushState({ detailOpen: true, skinId }, "", url.toString());
+          detailHistoryPushed = true;
+          return;
+        }
+      } else {
+        url.searchParams.delete("skin");
+      }
       history.replaceState(null, "", url.toString());
     } catch {
       // Ignore history API errors on restricted origins
@@ -392,7 +420,7 @@
       copyText(uri, t("copied"));
     });
 
-    updateShareParam(skin.id);
+    updateShareParam(skin.id, true);
     el.detailModal.showModal();
   }
 
@@ -613,6 +641,16 @@
     renderSkins();
   });
 
+  if (el.shuffleBtn) {
+    el.shuffleBtn.addEventListener("click", () => {
+      buildShuffleOrder(state.catalog.skins);
+      state.sort = "random";
+      el.sort.value = "random";
+      state.visibleCount = PAGE_SIZE;
+      renderSkins();
+    });
+  }
+
   function loadMoreSkins() {
     const total = getFilteredSkins().length;
     if (state.visibleCount >= total) return;
@@ -700,7 +738,26 @@
     });
   });
 
-  el.detailModal.addEventListener("close", () => updateShareParam(""));
+  el.detailModal.addEventListener("close", () => {
+    if (closingFromPopstate) {
+      closingFromPopstate = false;
+      detailHistoryPushed = false;
+      return;
+    }
+    if (detailHistoryPushed) {
+      detailHistoryPushed = false;
+      history.back();
+    } else {
+      updateShareParam("");
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    if (el.detailModal.open) {
+      closingFromPopstate = true;
+      el.detailModal.close();
+    }
+  });
   el.detailModal.addEventListener("click", (ev) => {
     const shareMenu = el.detailContent.querySelector("#detailShareMenu");
     const shareBtn = el.detailContent.querySelector("#detailShareBtn");

@@ -26,6 +26,37 @@
         </span>
       </a>
 
+      <div class="header-center-capsule">
+        <ol class="flow-list" aria-label="One-click install steps">
+          <li class="flow-step">
+            <span class="flow-num">1</span>
+            <strong data-i18n="flowStep1Title">選擇主題</strong>
+          </li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-step">
+            <span class="flow-num">2</span>
+            <strong data-i18n="flowStep2Title">喚醒 Win2Pod</strong>
+          </li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-step">
+            <span class="flow-num">3</span>
+            <strong data-i18n="flowStep3Title">確認套用</strong>
+          </li>
+        </ol>
+        <span class="capsule-divider" aria-hidden="true"></span>
+        <div class="bridge-cta">
+          <span class="bridge-cta-label">尚未安裝？</span>
+          <a
+            class="bridge-badge-link"
+            href="https://get.microsoft.com/installer/download/9n9zc9mb9sb3?referrer=appbadge"
+            target="_self"
+            title="首次使用請先安裝並啟動一次 Win2Pod Bridge 以註冊 win2pod://"
+          >
+            <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="116" alt="Download Win2Pod Bridge from Microsoft Store" />
+          </a>
+        </div>
+      </div>
+
       <nav class="header-actions" aria-label="Primary">
         <button id="openCustomBtn" class="btn btn-ghost" type="button" data-i18n="navCustom">
           自訂連結安裝
@@ -39,33 +70,10 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <h1 data-i18n="heroTitle">為你的 Win2Pod 換上新風格</h1>
+          <h1 data-i18n="heroTitle">為你的 Win2Pod Bridge 換上新風格</h1>
           <p class="hero-desc" data-i18n="heroDesc">
-            探索經典 Winamp <code>.wsz</code> 與原生 <code>.w2p-skin</code> 佈景主題。
-            點擊即可透過 HTTPS 白名單驗證喚醒 Win2Pod 並安裝，零腳本執行、安全可預期。
+            挑一款喜歡的主題樣式，點一下直接換裝。
           </p>
-        </div>
-
-        <div class="flow-bar" aria-label="One-click install steps">
-          <ol class="flow-list">
-            <li class="flow-step">
-              <span class="flow-num">1</span>
-              <strong data-i18n="flowStep1Title">選擇主題</strong>
-            </li>
-            <li class="flow-arrow" aria-hidden="true">→</li>
-            <li class="flow-step">
-              <span class="flow-num">2</span>
-              <strong data-i18n="flowStep2Title">喚醒 Win2Pod</strong>
-            </li>
-            <li class="flow-arrow" aria-hidden="true">→</li>
-            <li class="flow-step">
-              <span class="flow-num">3</span>
-              <strong data-i18n="flowStep3Title">確認套用</strong>
-            </li>
-          </ol>
-          <span class="flow-note" data-i18n="flowNote">
-            首次使用請先啟動一次 Win2Pod 以註冊 <code>win2pod://</code>
-          </span>
         </div>
       </div>
     </section>
@@ -94,10 +102,14 @@
             <div class="sort-wrap">
               <label for="sortSelect" class="sr-only" data-i18n="sortLabel">排序</label>
               <select id="sortSelect">
+                <option value="random" selected data-i18n="sortRandom">給我驚喜</option>
                 <option value="featured" data-i18n="sortFeatured">精選優先</option>
                 <option value="newest" data-i18n="sortNewest">最新上架</option>
                 <option value="name" data-i18n="sortName">名稱 A–Z</option>
               </select>
+              <button id="shuffleBtn" type="button" class="btn btn-secondary btn-shuffle" data-i18n="btnShuffle" title="換一組">
+                換一組 ↻
+              </button>
             </div>
           </div>
 
