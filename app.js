@@ -276,7 +276,7 @@
                 <span class="badge badge-format">.${escapeHtml(skin.format)}</span>
                 ${skin.featured ? `<span class="badge badge-ok">${escapeHtml(t("badgeFeatured"))}</span>` : ""}
               </div>
-              <div class="swatches">${swatches}</div>
+              ${previewSrc ? "" : `<div class="swatches">${swatches}</div>`}
             </div>
             <div class="skin-body">
               <div class="skin-header">
