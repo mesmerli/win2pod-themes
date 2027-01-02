@@ -762,12 +762,11 @@
     });
   }
 
-  const openDisclaimerBtn = document.getElementById("openDisclaimerBtn");
-  if (openDisclaimerBtn && el.disclaimerModal) {
-    openDisclaimerBtn.addEventListener("click", () => {
-      el.disclaimerModal.showModal();
+  document.querySelectorAll(".js-open-disclaimer").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (el.disclaimerModal) el.disclaimerModal.showModal();
     });
-  }
+  });
 
   if (el.specCopyBtn) {
     el.specCopyBtn.addEventListener("click", async () => {
