@@ -13,7 +13,7 @@
     name="description"
     content="Browse and install .wsz and .w2p-skin themes for Win2Pod with one click via win2pod:// protocol."
   />
-  <link rel="stylesheet" href="styles.css?v=20270102" />
+  <link rel="stylesheet" href="styles.css?v=20270102b" />
 </head>
 <body>
   <header class="site-header">
@@ -145,7 +145,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span data-i18n="footerCopy">Win2Pod Themes · 靜態佈景主題索引站</span>
+      <div class="footer-left">
+        <span data-i18n="footerCopy">Win2Pod Themes · 靜態佈景主題索引站</span>
+        <span class="muted">·</span>
+        <button id="openDisclaimerBtn" type="button" class="footer-link" data-i18n="disclaimerBtn">免責聲明</button>
+      </div>
       <span class="muted">
         <span data-i18n="footerHosts">白名單網域</span>:
         <code>r2.webampskins.org</code> ·
@@ -225,9 +229,42 @@
     </div>
   </dialog>
 
+  <!-- Disclaimer Modal -->
+  <dialog id="disclaimerModal" class="modal">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal="disclaimerModal" aria-label="Close">×</button>
+      <h2 class="modal-title" data-i18n="disclaimerTitle">免責聲明</h2>
+      <p class="modal-sub" data-i18n="disclaimerSub">
+        使用本網站與外部佈景主題連結前，請先閱讀以下說明。
+      </p>
+      <ul class="disclaimer-list">
+        <li>
+          <strong data-i18n="disclaimer1Title">第三方來源與版權歸屬</strong>
+          <p data-i18n="disclaimer1Body">本站為靜態索引站，不儲存、不託管任何 .wsz 佈景主題檔案。所有經典 .wsz 主題均索引自第三方公開來源（Webamp Skin Museum / Internet Archive），其著作權與相關權利均歸原作者所有。</p>
+        </li>
+        <li>
+          <strong data-i18n="disclaimer2Title">下架通知機制（DMCA / Takedown）</strong>
+          <p><span data-i18n="disclaimer2Body">若您是任一主題之著作權人並希望自本站索引移除，請來信告知：</span> <a class="footer-link" href="mailto:mesmerli@hotmail.com">mesmerli@hotmail.com</a></p>
+        </li>
+        <li>
+          <strong data-i18n="disclaimer3Title">商標與非官方關聯聲明</strong>
+          <p data-i18n="disclaimer3Body">Winamp 為其各自權利人之商標；本站與 Winamp 官方或 Webamp 專案無隸屬、贊助或背書關係。</p>
+        </li>
+        <li>
+          <strong data-i18n="disclaimer4Title">下載風險與現狀提供</strong>
+          <p data-i18n="disclaimer4Body">雖然下載連結僅限 HTTPS 白名單網域，但外部檔案依「現狀（as-is）」提供，本站不保證其完整性、相容性或永久可用性，請使用者自行評估下載與使用風險。</p>
+        </li>
+        <li>
+          <strong data-i18n="disclaimer5Title">個人與非商業用途</strong>
+          <p data-i18n="disclaimer5Body">本站索引內容僅建議用於個人桌面美化與學習交流，請勿未經授權轉售或作為商業用途。</p>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=20270102"></script>
-  <script src="app.js?v=20270102"></script>
+  <script src="i18n.js?v=20270102b"></script>
+  <script src="app.js?v=20270102b"></script>
 </body>
 </html>

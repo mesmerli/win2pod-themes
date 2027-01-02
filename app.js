@@ -41,6 +41,7 @@
     detailContent: document.getElementById("detailContent"),
     customModal: document.getElementById("customModal"),
     specModal: document.getElementById("specModal"),
+    disclaimerModal: document.getElementById("disclaimerModal"),
     specContent: document.getElementById("specContent"),
     specCopyBtn: document.getElementById("specCopyBtn"),
     specDownloadBtn: document.getElementById("specDownloadBtn"),
@@ -761,6 +762,13 @@
     });
   }
 
+  const openDisclaimerBtn = document.getElementById("openDisclaimerBtn");
+  if (openDisclaimerBtn && el.disclaimerModal) {
+    openDisclaimerBtn.addEventListener("click", () => {
+      el.disclaimerModal.showModal();
+    });
+  }
+
   if (el.specCopyBtn) {
     el.specCopyBtn.addEventListener("click", async () => {
       const text = await loadSpecText();
@@ -793,7 +801,7 @@
     });
   });
 
-  [el.detailModal, el.customModal, el.specModal].filter(Boolean).forEach((dialog) => {
+  [el.detailModal, el.customModal, el.specModal, el.disclaimerModal].filter(Boolean).forEach((dialog) => {
     dialog.addEventListener("click", (ev) => {
       if (ev.target === dialog) dialog.close();
     });
